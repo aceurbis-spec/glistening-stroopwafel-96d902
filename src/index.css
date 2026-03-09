@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm, elegant cream & gold palette */
+    --background: 40 33% 98%;
+    --foreground: 220 20% 20%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 220 20% 20%;
+
+    /* Muted navy as primary */
+    --primary: 220 40% 25%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Cream secondary */
+    --secondary: 40 25% 94%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 40 20% 92%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Gold accent */
+    --accent: 38 60% 55%;
+    --accent-foreground: 220 20% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 38 60% 55%;
+
+    --radius: 0.5rem;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Custom colors for design */
+    --gold: 38 60% 55%;
+    --gold-light: 40 50% 75%;
+    --gold-dark: 36 55% 40%;
+    --cream: 40 33% 96%;
+    --cream-dark: 40 25% 90%;
+    --navy: 220 40% 25%;
+    --navy-light: 220 35% 35%;
+    --slate: 215 16% 47%;
+
+    --sidebar-background: 40 30% 97%;
+    --sidebar-foreground: 220 20% 25%;
+    --sidebar-primary: 220 40% 25%;
+    --sidebar-primary-foreground: 40 30% 97%;
+    --sidebar-accent: 40 25% 94%;
+    --sidebar-accent-foreground: 220 20% 20%;
+    --sidebar-border: 40 20% 88%;
+    --sidebar-ring: 38 60% 55%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 40 25% 95%;
+
+    --card: 220 25% 10%;
+    --card-foreground: 40 25% 95%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 40 25% 95%;
+
+    --primary: 38 55% 60%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 40 25% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 38 55% 50%;
+    --accent-foreground: 220 25% 10%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 40 25% 95%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 38 55% 60%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 25% 95%;
+    --sidebar-primary: 38 55% 60%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 40 25% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 38 55% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-heading font-medium tracking-tight text-foreground;
+  }
+
+  .section-subheading {
+    @apply text-lg md:text-xl text-muted-foreground font-body font-light max-w-2xl;
+  }
+
+  .gold-gradient {
+    @apply bg-gradient-to-r from-gold via-gold-light to-gold;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card-elegant {
+    @apply bg-card border border-border/50 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .pricing-badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium tracking-wider uppercase bg-accent text-accent-foreground rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
